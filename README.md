@@ -109,7 +109,7 @@ It swaps between many free AI models automatically, and falls back to a free off
 ## How it never runs out
 
 ```mermaid
-flowchart LR
+flowchart TD
     You([You speak]) --> Live{Gemini Live voice}
     Live -- quota used up --> Next[Next of 6 voice models]
     Next -- all used up --> Backup[Free offline backup voice]
