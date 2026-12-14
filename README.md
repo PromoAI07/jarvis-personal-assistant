@@ -110,12 +110,12 @@ It swaps between many free AI models automatically, and falls back to a free off
 
 ```mermaid
 flowchart TD
-    You([You speak]) --> Live{Gemini Live voice}
+    You([You speak]) --> Live[Gemini Live voice]
     Live -- quota used up --> Next[Next of 6 voice models]
     Next -- all used up --> Backup[Free offline backup voice]
     Live --> Tools[30 voice tools]
     Backup --> Tools
-    Tools --> Router{AI brains router}
+    Tools --> Router[AI brains router]
     Router --> Free[Groq / Cerebras / Gemini / OpenRouter ...]
     Free -- limit reached --> Other[Next free brain]
     Other -- all busy --> Paid[Claude or OpenAI, only if you allow]
