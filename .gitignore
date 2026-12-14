@@ -1,0 +1,28 @@
+# Your keys and private data: never commit these
+config/api_keys.json
+config/llm_providers.json
+config/gemini_limits.json
+config/vault_shortcuts.json
+memory/*.json
+vault/
+logs/
+uploads/
+models/
+*.log
+
+# Python / tools
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.bak
+*.tmp
+node_modules/
+.claude/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

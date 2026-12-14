@@ -1,0 +1,40 @@
+# Core
+google-genai
+sounddevice
+numpy
+pillow
+requests
+websockets
+fastapi
+uvicorn
+pyqt6
+psutil
+mss
+opencv-python
+# Windows control
+pywin32
+pyautogui
+pyperclip
+pygetwindow
+pywinauto
+comtypes
+pycaw
+win10toast
+send2trash
+# Web, files, media
+playwright
+beautifulsoup4
+duckduckgo-search
+youtube-transcript-api
+python-pptx
+python-docx
+PyPDF2
+pdfplumber
+pandas
+pydub
+scipy
+onnxruntime
+# AI brains (free backups + optional Claude)
+openai
+anthropic
+faster-whisper

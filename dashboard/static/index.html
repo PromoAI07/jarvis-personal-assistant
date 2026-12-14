@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S | Command Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="/static/style.css?v=13">
+</head>
+<body data-state="offline">
+
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-jarvis">J.A.R.V.I.S</span>
+    <span class="brand-mark">UPGRADED MARK XXXIX // COMMAND DECK</span>
+  </div>
+  <div class="top-center">
+    <div id="state-badge" class="state-badge state-offline">OFFLINE</div>
+    <div id="mic-meter" title="What JARVIS hears from your microphone">
+      <span>MIC</span><div class="mic-bar"><div id="mic-fill"></div></div>
+    </div>
+    <div id="activity-banner"></div>
+  </div>
+  <div class="top-right">
+    <span id="clock">--:--</span>
+    <span id="ws-dot" class="ws-dot" title="Link to JARVIS core"></span>
+    <button id="brain-btn" title="AI brains: choose which LLMs JARVIS thinks with">BRAIN · <b id="brain-chip">AUTO</b></button>
+    <button id="mute-btn" title="Mute / unmute the microphone">MIC ON</button>
+    <button id="power-btn" title="Shut down JARVIS">⏻</button>
+  </div>
+</header>
+
+<main id="grid">
+
+  <!-- LEFT: system + night shift -->
+  <section class="col col-left">
+    <div class="panel" id="panel-metrics">
+      <h2>SYSTEM</h2>
+      <div class="metric"><span>CPU</span><div class="bar"><div id="bar-cpu"></div></div><b id="val-cpu">--%</b></div>
+      <div class="metric"><span>GPU</span><div class="bar"><div id="bar-gpu"></div></div><b id="val-gpu">--%</b></div>
+      <div class="metric"><span>RAM</span><div class="bar"><div id="bar-ram"></div></div><b id="val-ram">--%</b></div>
+      <div class="metric"><span>DISK</span><div class="bar"><div id="bar-disk"></div></div><b id="val-disk">--%</b></div>
+      <div class="metric-sub" id="metrics-sub">uptime --</div>
+      <div id="mic-row">
+        <span>INPUT</span>
+        <select id="mic-select" title="Which microphone JARVIS listens to"></select>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-night">
+      <h2>NIGHT SHIFT</h2>
+      <div id="night-meta" class="night-meta">—</div>
+      <ul id="night-tasks" class="list"></ul>
+    </div>
+
+    <div class="panel" id="panel-agents">
+      <h2>ACTIVE TASKS</h2>
+      <ul id="agent-tasks" class="list"><li class="dim">No agent tasks running.</li></ul>
+    </div>
+
+    <div class="panel" id="panel-console">
+      <h2>CONSOLE
+        <button id="console-clear" class="mini-btn" title="Clear the console">clear</button>
+      </h2>
+      <div id="console-feed" class="console-feed">
+        <div class="dim">Behind-the-scenes activity, tool calls and errors appear here…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENTER: neural core -->
+  <section class="col col-center">
+    <div id="core-wrap">
+      <svg id="neural-net" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="core-state-label">STANDBY</div>
+      <div id="camera-panel" class="full" hidden>
+        <div id="camera-header"><span>◆ CAMERA · LIVE</span><button id="camera-size-btn" type="button" title="Switch between full and corner view">SMALL</button></div>
+        <img id="camera-img" alt="live camera">
+      </div>
+    </div>
+    <div id="transcript">
+      <div class="dim">Waiting for conversation…</div>
+    </div>
+    <div id="drop-zone">
+      <span id="drop-hint">⬇ Drop a file here — then tell JARVIS what to do with it</span>
+      <span id="file-chip" hidden>
+        <b id="file-name"></b>
+        <button id="file-clear" title="Forget this file">×</button>
+      </span>
+    </div>
+    <form id="cmd-form" autocomplete="off">
+      <input id="cmd-input" type="text" placeholder="Type a command to JARVIS…" />
+      <button type="submit">SEND</button>
+    </form>
+  </section>
+
+  <!-- RIGHT: gemini usage + emails + vault -->
+  <section class="col col-right">
+    <div class="panel" id="panel-gemini">
+      <h2><a id="gem-studio" class="gem-link" href="https://aistudio.google.com/usage" target="_blank" rel="noopener" title="Google's own usage page (sign-in needed)">AI STUDIO &#8599;</a>GEMINI FREE TIER</h2>
+      <div id="gem-today" class="gem-today"><span>Waiting for JARVIS to report Gemini usage.</span></div>
+      <div id="gem-week" class="gem-week" title="Tokens per day, last 7 days (Pacific days)"></div>
+      <div id="gem-models"></div>
+      <div id="gem-block" class="gem-block" hidden></div>
+      <div id="gem-note" class="gem-note"></div>
+    </div>
+
+    <div class="panel" id="panel-email">
+      <h2>INBOX <span id="email-status" class="hint"></span></h2>
+      <ul id="email-list" class="list"><li class="dim">Loading…</li></ul>
+    </div>
+
+    <div class="panel" id="panel-projects">
+      <h2>PROJECTS</h2>
+      <ul id="project-list" class="list"><li class="dim">Loading vault…</li></ul>
+    </div>
+
+    <div class="panel" id="panel-vault">
+      <h2>VAULT — RECENT NOTES</h2>
+      <ul id="vault-recent" class="list"></ul>
+      <h2 class="mt">OPEN TASKS</h2>
+      <ul id="vault-tasks" class="list"></ul>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="brains-dlg" aria-labelledby="brains-title">
+  <div class="br-head">
+    <h2 id="brains-title">AI BRAINS</h2>
+    <span class="hint">Which AI JARVIS thinks with for planning, tools, vision and summaries. His voice stays on Gemini Live.</span>
+    <button id="brains-close" class="br-x" title="Close (Esc)" aria-label="Close">✕</button>
+  </div>
+
+  <div class="br-controls">
+    <div class="br-group" role="radiogroup" aria-label="How to choose">
+      <span class="br-label">CHOOSE</span>
+      <button class="br-mode" data-mode="auto" title="Best answer for the speed, using the real speed measured on this PC">AUTO</button>
+      <button class="br-mode" data-mode="best" title="Highest quality first">BEST ANSWER</button>
+      <button class="br-mode" data-mode="fastest" title="Lowest measured latency first">FASTEST</button>
+      <button class="br-mode" data-mode="single" title="Always one brain">ONE BRAIN</button>
+    </div>
+    <div class="br-group" id="br-single-row">
+      <span class="br-label">USE</span>
+      <select id="br-single" aria-label="The one brain to use"></select>
+      <label class="br-check"><input type="checkbox" id="br-backup"> swap to others if it fails</label>
+    </div>
+    <div class="br-group">
+      <span class="br-label">PAID</span>
+      <select id="br-paid" aria-label="When to use paid brains">
+        <option value="last_resort">only when every free one is used up</option>
+        <option value="normal">like any other brain</option>
+        <option value="never">never</option>
+      </select>
+    </div>
+  </div>
+  <div id="br-order" class="br-order"></div>
+  <div id="br-grid" class="br-grid"></div>
+</dialog>
+
+<script type="module" src="/static/app.js?v=13"></script>
+</body>
+</html>

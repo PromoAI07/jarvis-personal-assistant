@@ -1,0 +1,24 @@
+JARVIS Personal Assistant, an upgraded build of MARK XXXIX
+Original work: MARK XXXIX, Copyright (c) FatihMakes (https://github.com/FatihMakes)
+Upgrades: Copyright (c) 2026 the contributors of this repository
+
+This work is licensed under the Creative Commons Attribution-NonCommercial 4.0
+International License (CC BY-NC 4.0), the license of the original project.
+
+You are free to:
+  Share: copy and redistribute the material in any medium or format.
+  Adapt: remix, transform, and build upon the material.
+
+Under the following terms:
+  Attribution: give appropriate credit (to FatihMakes for MARK XXXIX, and to
+  this repository for the upgrades), provide a link to the license, and
+  indicate if changes were made.
+  NonCommercial: you may not use the material for commercial purposes.
+
+Full legal text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. It can control
+your computer by voice; you use it at your own risk.
+
+Third-party: dashboard/static/anime.esm.min.js is anime.js, Copyright (c) 2025
+Julian Garnier, MIT License (https://github.com/juliangarnier/anime).

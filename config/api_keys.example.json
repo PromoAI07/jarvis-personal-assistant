@@ -1,0 +1,14 @@
+{
+    "gemini_api_key": "YOUR_GEMINI_API_KEY_HERE",
+    "os_system": "windows",
+    "camera_index": 0,
+    "mic_gain": 1.0,
+    "mic_device_name": "",
+
+    "_optional": "The keys below are only needed for specific features.",
+    "openrouter_api_key": "OPTIONAL_OPENROUTER_KEY",
+    "elevenlabs_api_key": "OPTIONAL_ELEVENLABS_KEY",
+    "gmail_address": "you@gmail.com",
+    "gmail_app_password": "xxxx xxxx xxxx xxxx",
+    "obsidian_vault_path": "C:\\Path\\To\\Your\\Obsidian\\Vault"
+}
