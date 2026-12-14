@@ -108,19 +108,13 @@ It swaps between many free AI models automatically, and falls back to a free off
 
 ## How it never runs out
 
-```mermaid
-flowchart TD
-    You([You speak]) --> Live[Gemini Live voice]
-    Live -- quota used up --> Next[Next of 6 voice models]
-    Next -- all used up --> Backup[Free offline backup voice]
-    Live --> Tools[30 voice tools]
-    Backup --> Tools
-    Tools --> Router[AI brains router]
-    Router --> Free[Groq / Cerebras / Gemini / OpenRouter ...]
-    Free -- limit reached --> Other[Next free brain]
-    Other -- all busy --> Paid[Claude or OpenAI, only if you allow]
-    Paid -- offline --> Local[Local Ollama]
-```
+| Step | What happens |
+|:---:|---|
+| 1 | **You speak.** Gemini Live hears you. It has **6 voice models**, each with its own free daily quota; when one runs out, the next takes over. |
+| 2 | **All voice models used up?** JARVIS switches to the **free offline backup voice** (speech recognition on your PC + the Windows voice) and retries Gemini every 10 minutes. |
+| 3 | **Every thought goes to the AI brains router.** Free brains first (Groq, Cerebras, Gemini, OpenRouter...), ranked by speed and quality measured on your PC. |
+| 4 | **A brain hits its limit?** The next one answers in the same moment. Gemini alone has **10 models** to fall back through. |
+| 5 | **Paid brains** (Claude, OpenAI) are used only if you add them and allow it. **Local Ollama** is the last resort and works with no internet. |
 
 ## Quick start (Windows 10/11)
 
