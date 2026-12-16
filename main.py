@@ -405,12 +405,12 @@ TOOL_DECLARATIONS = [
     },
     {
         "name": "web_search",
-        "description": "Searches the web for any information.",
+        "description": "Searches the web for any information. For news or headlines use mode=news and put only the subject in query ('world', 'technology', 'France', 'Reuters'); then sum up the main stories in a few sentences.",
         "parameters": {
             "type": "OBJECT",
             "properties": {
                 "query":  {"type": "STRING", "description": "Search query"},
-                "mode":   {"type": "STRING", "description": "search (default) or compare"},
+                "mode":   {"type": "STRING", "description": "search (default) | news | compare"},
                 "items":  {"type": "ARRAY", "items": {"type": "STRING"}, "description": "Items to compare"},
                 "aspect": {"type": "STRING", "description": "price | specs | reviews"}
             },

@@ -45,7 +45,7 @@ It opens http://127.0.0.1:8765 with JARVIS holding a scripted conversation.
 | Gemini voice models in its chain | **6**, each with its own free daily quota |
 | Gemini text models it falls back through | **10** |
 | When every cloud model is used up | Free **offline backup voice** (local speech recognition + Windows voice) |
-| Code | **19,027 lines** of Python in **48 files** |
+| Code | **19,149 lines** of Python in **48 files** |
 | Keys included | **None.** You connect your own. |
 
 ## The neural core
@@ -71,6 +71,9 @@ Real-time conversation on Gemini Live. Interrupt, change your mind, switch langu
 
 **See your screens and camera**
 "What's on my second screen?", "click the Skip Ad button", "open the camera".
+
+**News and web search, free**
+"What's going on in the world?", "technology news", "Bitcoin price". Live headlines from BBC, Google News and Al Jazeera, with no key and no quota.
 
 **Maps on command**
 "Show me the Eiffel Tower", "zoom in", "satellite", "directions to the airport", "move it to screen 2".
@@ -167,7 +170,7 @@ Keys are stored only on your computer in `config/` (git-ignored, never uploaded)
 
 **Is it free?** Yes. With a free Gemini key everything works, and the free extra brains raise your daily limits. Paid brains (Claude, OpenAI) are only used if you add them and allow it.
 
-**Does it send my data anywhere?** Only to the AI providers whose keys you add, under their terms. Memories, voice profiles, notes and logs stay on your computer.
+**Does it send my data anywhere?** Your voice and requests go to the AI providers whose keys you add. Web searches go to Exa (free, no key), with Gemini and Wikipedia as backups, and news topics to Google News. Memories, voice profiles, notes and logs stay on your computer.
 
 **Mac or Linux?** It is built and tested on Windows. Many features use Windows APIs.
 

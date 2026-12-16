@@ -25,7 +25,6 @@ send2trash
 # Web, files, media
 playwright
 beautifulsoup4
-duckduckgo-search
 youtube-transcript-api
 python-pptx
 python-docx
